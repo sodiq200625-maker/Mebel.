@@ -1,21 +1,50 @@
 # MEBEL
 
-A responsive furniture storefront built with HTML, CSS, React, and JSX.
+A responsive furniture storefront built with React and JSX.
 
-## Run locally
+## Get started
 
-Open `index.html` in a browser. The page loads React, Babel, Tailwind CSS, and Google Fonts from CDNs, so an internet connection is required.
+Install dependencies and start the development server:
 
-## Project layout
+```sh
+npm install
+npm run dev
+```
+
+Create and preview a production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+## Project structure
 
 ```text
 Mebel/
-|-- index.html             Page markup and library/style references
-|-- css/
-|   `-- styles.css         Custom styles and theme variables
-`-- js/
-    |-- app.jsx            React UI, product data, and storefront behavior
-    `-- tailwind.config.js Tailwind theme colors, fonts, and shadows
+|-- index.html
+|-- src/
+|   |-- App.jsx
+|   |-- main.jsx
+|   |-- components/
+|   |-- context/
+|   |-- data/
+|   |-- pages/
+|   |-- utils/
+|   `-- styles.css
+|-- package.json
+|-- package-lock.json
+|-- postcss.config.js
+|-- tailwind.config.js
+`-- vite.config.js
 ```
 
-The interface uses JavaScript with JSX (not Java). JSX is compiled in the browser by Babel, so no build step is needed.
+- `src/App.jsx` connects the storefront state and page navigation.
+- `src/components/` contains reusable interface pieces.
+- `src/pages/` contains the home, catalog, information, and interactive feature screens.
+- `src/data/` stores the product catalog and supporting data.
+- `src/context/` shares currency formatting across components.
+- `src/utils/` contains reusable helpers.
+- `tailwind.config.js` and `postcss.config.js` configure the styling build.
+
+This project uses JavaScript with JSX, not Java. Product photos, fonts, and weather data are loaded from external services, so an internet connection is needed.
