@@ -2,7 +2,7 @@
 
 ## Project structure
 
-- `mebel.html` — page shell, CDN dependencies, and ordered script loading.
+- `index.html` — page shell, CDN dependencies, and ordered script loading.
 - `css/mebel.css` — custom styles, theme variables, animations, and accessibility focus states.
 - `js/tailwind-config.js` — Tailwind theme extensions.
 - `js/shared.jsx` — shared React context, hooks, reusable layout utilities, and icons.
@@ -13,4 +13,4 @@
 
 ## Run
 
-Open `mebel.html` in a browser with an internet connection. The current project uses CDN-hosted React, Babel, and Tailwind, so those dependencies must remain reachable.
+Open `index.html` in a browser with an internet connection. The current project uses CDN-hosted React, Babel, and Tailwind, so those dependencies must remain reachable.

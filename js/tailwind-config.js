@@ -1,4 +1,4 @@
-// Scripts for group_project/mebel.html
+// Tailwind theme extensions used by the site entry point.
 
 tailwind.config = {
   theme: {
