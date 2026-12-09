@@ -1,0 +1,79 @@
+/* Styles for group_project/mebel.html */
+
+/* Smooth image transitions & subtle zoom */
+.img-zoom-container {
+  overflow: hidden;
+}
+.img-zoom-container img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.img-zoom-container:hover img {
+  transform: scale(1.06);
+}
+
+/* Theme colours as variables so Evening mode can swap them */
+:root {
+  --c-cream: 250 247 242;
+  --c-sand: 243 238 231;
+  --c-taupe: 230 223 213;
+  --c-taupe-muted: 207 197 184;
+  --c-charcoal: 43 43 43;
+  --c-charcoal-muted: 90 86 82;
+  --c-charcoal-light: 138 133 127;
+}
+html.evening {
+  --c-cream: 29 24 20;
+  --c-sand: 40 33 27;
+  --c-taupe: 66 55 45;
+  --c-taupe-muted: 96 82 68;
+  --c-charcoal: 243 234 221;
+  --c-charcoal-muted: 201 189 174;
+  --c-charcoal-light: 154 143 131;
+}
+html.evening img { filter: brightness(0.9) sepia(0.12); }
+body { transition: background-color .5s ease, color .5s ease; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-cream)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-taupe-muted)); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-charcoal-light)); }
+
+/* Hide scrollbar for category pills */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Gentle entrance animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes lineExpand { from { width: 0%; } to { width: 100%; } }
+
+.animate-fadeIn { animation: fadeIn .6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-slideUp { animation: slideUp .4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-breathe { animation: breathe 2.4s ease-in-out infinite; }
+.animate-lineExpand { animation: lineExpand 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Cozy Scroll Reveal for Furniture Cards & Sections */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Warm ambient paper grain overlay for extra coziness */
+.cozy-grain {
+  background-image: radial-gradient(rgba(200, 109, 81, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Keyboard focus ring */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #C86D51; outline-offset: 2px;
+}
+input[type=range] { accent-color: #C86D51; }
