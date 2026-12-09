@@ -18,6 +18,8 @@ npm run build
 npm run preview
 ```
 
+The `Deploy MEBEL to GitHub Pages` workflow builds and publishes the site on every push to `main`.
+
 ## Project structure
 
 ```text
